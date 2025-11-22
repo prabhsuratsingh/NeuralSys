@@ -1,36 +1,149 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🧠 neural.sys — 3D Neural Network Visualizer with Gesture Control
 
-## Getting Started
+**neural.sys** is an interactive **3D neural network architecture visualizer** built with **React**, **Three.js**, and **MediaPipe hand tracking**.
+It enables users to explore neural network structures in real time using **gesture control** or **manual mouse/keyboard override**, and supports **custom architecture editing** through an integrated terminal.
 
-First, run the development server:
+---
+
+## ✨ Features
+
+### 🕹 Interaction Modes
+
+* **Gesture-based control** using **MediaPipe Hand Landmarker**
+
+  * **Grab (closed fist)** → Orbit / rotate the camera
+  * **Two-hand pinch** → Zoom in/out
+* **Manual override mode** (mouse + wheel zoom) for traditional control
+
+### 🧱 Network Rendering
+
+* Real-time **volumetric 3D rendering** of NN layers
+* Supports common layers like Dense, Conv2D, LSTM, Flatten, Dropout, Output
+* Animated node pulsing & visualized inter-layer connections
+* Dynamic auto-generated **labels** and clean responsive layout
+* Built-in presets:
+
+  * Simple ANN
+  * CNN
+  * LSTM RNN
+  * GAN Generator
+
+### 💻 Custom Architecture Editor
+
+* Built-in **terminal-style JSON editor**
+* Inject layer templates with one click
+* Live re-render of updated networks
+
+### 🔍 Weight Visualization
+
+* Random weight matrix generator
+* Heatmap viewer (per layer connection)
+
+---
+
+## 🛠 Tech Stack
+
+| Technology                            | Purpose                        |
+| ------------------------------------- | ------------------------------ |
+| **React (Next.js Client Components)** | UI and state orchestration     |
+| **Three.js**                          | 3D rendering engine            |
+| **MediaPipe HandLandmarker**          | Gesture recognition & tracking |
+| **TailwindCSS**                       | Styling & layout               |
+| **Lucide-React**                      | Icon set                       |
+
+---
+
+## 🚀 Getting Started
+
+### **Installation**
+
+```bash
+git clone https://github.com/prabhsuratsingh/NeuralSys
+cd NeuralSys
+npm install
+```
+
+### **Run Development Server**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### **Build for Production**
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🎮 Controls
 
-To learn more about Next.js, take a look at the following resources:
+### **Gesture Mode**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Action         | Gesture                    |
+| -------------- | -------------------------- |
+| Orbit Camera   | Closed fist & move hand    |
+| Zoom           | Two-hand spacing           |
+| Hover Cursor   | Single-hand index movement |
+| Pause Gestures | Enable MANUAL_OVERRIDE     |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### **Manual Mode**
 
-## Deploy on Vercel
+| Action        | Input                 |
+| ------------- | --------------------- |
+| Orbit Camera  | Mouse drag            |
+| Zoom          | Mouse wheel           |
+| Toggle Manual | HUD > MANUAL_OVERRIDE |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🧪 Quick Start with Presets
+
+Click the preset buttons in the header to load:
+
+```
+SIMPLE_ANN | CNN | LSTM_RNN | GAN_GENERATOR
+```
+
+---
+
+## 🧱 Custom JSON Example
+
+```json
+[
+  { "type": "Input", "units": 4 },
+  { "type": "Dense", "units": 64, "activation": "relu" },
+  { "type": "Output", "units": 2, "activation": "softmax" }
+]
+```
+
+---
+
+## 🧩 Roadmap
+
+* [ ] Layer-to-layer animated feed-forward simulation
+* [ ] Model training / weight streaming from TensorFlow.js
+* [ ] Import/export .json / .onnx files
+* [ ] VR / AR mode support
+
+---
+
+## 🤝 Contributing
+
+Pull requests welcome!
+Open an issue to discuss new features or bug fixes.
+
+---
+
+## 📄 License
+
+MIT License • © 2025 Prabhsurat Singh
+
+---
+
+## ⭐ Support
+
+If you like this project, consider star ⭐ the repository!
+
